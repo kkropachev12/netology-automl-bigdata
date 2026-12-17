@@ -1,0 +1,51 @@
+"""WikiOmnia splits and evaluation for Russian factual question answering."""
+
+from .metrics import (
+    evaluate_predictions,
+    exact_match,
+    normalize_ru_text,
+    regression_analysis,
+    rouge_l_f1,
+    token_f1,
+)
+from .splits import (
+    DEFAULT_SEED,
+    EVAL_SIZE,
+    RAG_CORPUS_SIZE,
+    TRAIN_SIZE,
+    WIKIOMNIA_RAW_FILES,
+    WIKIOMNIA_REPO,
+    build_splits_from_jsonl_paths,
+    download_and_build_splits_from_hf,
+    is_clean_record,
+    load_splits_from_parquet,
+    make_doc_id,
+    make_row_id,
+    normalize_title,
+    title_bucket,
+    verify_zero_leakage,
+)
+
+__all__ = [
+    "DEFAULT_SEED",
+    "EVAL_SIZE",
+    "RAG_CORPUS_SIZE",
+    "TRAIN_SIZE",
+    "WIKIOMNIA_RAW_FILES",
+    "WIKIOMNIA_REPO",
+    "build_splits_from_jsonl_paths",
+    "download_and_build_splits_from_hf",
+    "evaluate_predictions",
+    "exact_match",
+    "is_clean_record",
+    "load_splits_from_parquet",
+    "make_doc_id",
+    "make_row_id",
+    "normalize_ru_text",
+    "normalize_title",
+    "regression_analysis",
+    "rouge_l_f1",
+    "title_bucket",
+    "token_f1",
+    "verify_zero_leakage",
+]
