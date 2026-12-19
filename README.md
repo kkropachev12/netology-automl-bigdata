@@ -386,6 +386,7 @@ BF16 LoRA обучалась локально на NVIDIA RTX 3060 (12 ГБ но
 | PR № 2 — PySpark ETL и бенчмарки | [Pull request #2](https://github.com/kkropachev12/netology-automl-bigdata/pull/2) |
 | Итоговый выполненный ноутбук | [final_pipeline_report.ipynb](notebooks/final_pipeline_report.ipynb) |
 | Ноутбук Spark / Colab | [colab_spark_etl.ipynb](notebooks/colab_spark_etl.ipynb) |
+| Презентация | [PDF](docs/presentation/Презентация_AutoML_Кропачев_Дробков.pdf), [PowerPoint](docs/presentation/Презентация_AutoML_Кропачев_Дробков.pptx) |
 | Инструкция по запуску Spark и очистке | [spark_etl_local_colab_runbook.md](docs/spark_etl_local_colab_runbook.md) |
 | Источники измерений ETL | [Манифест](artifacts/spark_etl/download_manifest.json), [метрики](artifacts/spark_etl/spark_benchmark_metrics.json), [DAG-планы](artifacts/spark_etl/spark_dag_explain.txt) |
 | Источники измерений LLM | [Метрики](artifacts/qwen_experiment/metrics.json), [журнал обучения](artifacts/qwen_experiment/training_log.json) |
@@ -428,12 +429,12 @@ python -m automl_bigdata.llm.evaluate --output-dir artifacts/qwen_reproduction -
 | Вариант | Стоимость |
 |---|---|
 | Фактический запуск: Colab Free и локальная RTX 3060 | **0 ₽** прямых облачных платежей; покупка оборудования и электричество не включены |
-| Альтернативная инфраструктура Yandex Cloud: DataProc + DataSphere GPU + Object Storage | Грубый сценарный расчёт около 800 ₽ |
+| Альтернативная инфраструктура Yandex Cloud: DataProc + GPU-инстанс + Object Storage | Грубый сценарный расчёт около 800 ₽ |
 
 | Ресурс в сценарном расчёте | Предполагаемый объём | Условная ставка | Оценка |
 |---|---:|---:|---:|
 | DataProc | 10 ч | 50 ₽/ч | 500 ₽ |
-| DataSphere GPU | 1 ч | 150 ₽/ч | 150 ₽ |
+| GPU-инстанс | 1 ч | 150 ₽/ч | 150 ₽ |
 | Object Storage | 50 ГБ за месяц | 3 ₽/ГБ | 150 ₽ |
 | Итого | | | 800 ₽ |
 
