@@ -11,13 +11,7 @@ import pytest
 
 
 def _spark_module(name):
-    for package in ("automl_bigdata.spark", "handoff.bogdan_spark_etl.spark"):
-        try:
-            return import_module(f"{package}.{name}")
-        except ModuleNotFoundError as exc:
-            if exc.name != package and not package.startswith(f"{exc.name}."):
-                raise
-    return import_module(f"spark.{name}")
+    return import_module(f"automl_bigdata.spark.{name}")
 
 
 @pytest.fixture(scope="module")

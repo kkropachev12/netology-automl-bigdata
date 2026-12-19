@@ -2,6 +2,7 @@
 .env.*
 !.env.example
 handoff/
+deliverables/
 data/
 *.parquet
 *.jsonl

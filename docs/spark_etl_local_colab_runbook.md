@@ -1,136 +1,46 @@
-# WikiOmnia ETL в Google Colab и на ПК
+# Запуск WikiOmnia ETL на PySpark 3.5
 
-По критериям проекта допустим один вычислительный узел. Полный набор [RussianNLP/wikiomnia](https://huggingface.co/datasets/RussianNLP/wikiomnia) (Apache-2.0) содержит 18 JSONL-файлов общим размером 14 634 332 336 байт, или 14,63 ГБ. Это превышает порог в 10 ГБ.
+Пайплайн загружает 18 исходных файлов WikiOmnia (`batch3`–`batch20`), очищает записи, удаляет дубликаты и записывает Parquet с партиционированием по `batch_id`. Он также формирует выборки SFT, Eval и RAG, проверяет пересечение заголовков и сохраняет метрики, графики и планы Spark.
 
-В отчёте фиксируются шесть трансформаций Spark 3.5: преобразование JSONL в Parquet, явная схема, сжатие, партиционирование, кэширование и планы выполнения. Для сдачи нужны графики, доказательство очистки диска и PR с коммитами от `@tolstomyshechka`. Ссылки на исходное облачное хранилище и управляемую среду пропущены из-за отсутствия доступа к облачной платформе.
+## Требования и подготовка
 
-## Вариант A. Google Colab (рекомендуемый)
+Нужны Python 3.11+, Java 17, доступ к интернету, достаточно оперативной памяти и около 30 ГБ свободного дискового пространства. Для Windows удобно использовать WSL2. В корне клона репозитория:
 
-Локальная установка Java и Spark не нужна. Откройте `notebooks/colab_spark_etl.ipynb` в Colab и выберите среду с CPU. Выполните восемь ячеек по порядку.
-
-1. Проверьте CPU, память и диск. Ячейка установит OpenJDK 17 и PySpark 3.5 и выведет версии.
-2. Загрузите `bogdan_spark_etl.zip` в панель «Файлы» или воспользуйтесь диалогом ячейки. Архив распакуется в `/content/bogdan_spark_etl`.
-3. При необходимости включите `USE_GOOGLE_DRIVE`. Копия архива отчёта сохранится в `MyDrive/AutoMLproject_Spark_Artifacts`.
-4. Скачайте WikiOmnia в `/content/data/wikiomnia_raw`. Для сдачи оставьте `SMOKE_MODE = False` и проверьте итог в манифесте: 18 файлов, 14,63 ГБ. Для короткой проверки используйте `True`, чтобы скачать только `batch3`.
-5. Запустите ETL. Используются `local[*]`, 6 ГБ памяти JVM, 64 партиции перемешивания и диск для временных файлов. В коротком режиме читаются до 5000 строк и сокращаются выборки.
-6. Проверьте шесть трансформаций, 0% утечки заголовков, 100% покрытия оценки, три графика, партиции и размеры. План Spark сохранён в `spark_dag_explain.txt`.
-7. Скачайте `bogdan_spark_results.zip`. В нём шесть файлов отчёта из `/content/artifacts/spark_etl`.
-8. Запустите очистку, сделайте скриншот вывода `df` до и после и выберите «Среда выполнения → Отключиться и удалить среду выполнения».
-
-## Вариант B. Локально на Mac, Linux или Windows
-
-Нужны OpenJDK 17, Python 3.11 или новее, около 30 ГБ свободного места и 8–16 ГБ ОЗУ. Укажите установленный JDK в `JAVA_HOME` и добавьте его `bin` в `PATH`. Проверьте `java -version` и `python --version`. Откройте терминал в распакованной папке `bogdan_spark_etl`.
-
-На Windows рекомендуется WSL2 (Ubuntu). Выполняйте команды для Linux в терминале Ubuntu, чтобы избежать проблем с нативными компонентами Hadoop.
-
-~~~sh
+```bash
 python -m venv .venv
-~~~
-
-Активируйте окружение на Mac или Linux.
-
-~~~sh
 source .venv/bin/activate
-~~~
+python -m pip install -e '.[dev,spark]'
+java -version
+python --version
+```
 
-В Windows PowerShell выполните следующую команду.
+В PowerShell окружение активируется командой `.\.venv\Scripts\Activate.ps1`. При необходимости установите `JAVA_HOME` на каталог JDK 17.
 
-~~~powershell
-.\.venv\Scripts\Activate.ps1
-~~~
+## Загрузка и локальный запуск
 
-Установите зависимости и проверьте план загрузки. Затем скачайте файлы и проверьте их размеры. При повторном запуске загрузчик пропускает готовые файлы и докачивает незавершённые.
-
-~~~sh
-python -m pip install "pyspark==3.5.*" matplotlib requests pytest
-python spark/download_wikiomnia.py --dry-run
-python spark/download_wikiomnia.py --output-dir data/wikiomnia_raw --manifest-path artifacts/spark_etl/download_manifest.json
-python spark/download_wikiomnia.py --output-dir data/wikiomnia_raw --manifest-path artifacts/spark_etl/download_manifest.json --verify-only
-~~~
-
-Для 8 ГБ ОЗУ используйте следующую команду. Для 16 ГБ задайте `--driver-memory 6g`. Два потока ограничивают число одновременно работающих задач. Во время прогона адрес Spark UI появится в терминале. В разделе Jobs можно открыть DAG нужного задания.
-
-~~~sh
-python spark/etl_wikiomnia.py --input-dir data/wikiomnia_raw --output-dir data/wikiomnia_parquet --artifacts-dir artifacts/spark_etl --master "local[2]" --driver-memory 4g --shuffle-partitions 64 --spark-local-dir spark_tmp
+```bash
+python -m automl_bigdata.spark.download_wikiomnia --dry-run
+python -m automl_bigdata.spark.download_wikiomnia --output-dir data/wikiomnia_raw --manifest-path artifacts/spark_etl_repro/download_manifest.json
+python -m automl_bigdata.spark.download_wikiomnia --output-dir data/wikiomnia_raw --manifest-path artifacts/spark_etl_repro/download_manifest.json --verify-only
+python -m automl_bigdata.spark.etl_wikiomnia --input-dir data/wikiomnia_raw --output-dir data/wikiomnia_parquet --artifacts-dir artifacts/spark_etl_repro --master 'local[4]' --driver-memory 4g --shuffle-partitions 24 --spark-local-dir spark_tmp
 python -m pytest tests/test_spark_etl.py -rs
-~~~
+```
 
-Для короткой проверки добавьте загрузчику `--batches batch3`, а ETL — `--sample-limit 5000 --sft-train-size 500 --eval-test-size 50 --rag-corpus-max-size 2000`. Полный отчёт используйте для сдачи. При короткой проверке показатель сжатия сравнивает размер входных файлов с результатом для ограниченного числа строк.
+Полный манифест содержит 18 проверенных файлов общим объёмом 14 634 332 336 байт. Сохранённые результаты находятся в `artifacts/spark_etl/`. Загрузчик пропускает готовые файлы и продолжает незавершённые загрузки. Для короткой проверки добавьте загрузчику `--batches batch3`, а ETL — `--sample-limit 5000 --sft-train-size 500 --eval-test-size 50 --rag-corpus-max-size 2000`. Показатели такого запуска не сопоставимы с полным прогоном.
 
-Сохраните папку `artifacts/spark_etl` перед очисткой. На Mac или Linux выполните из каталога пакета:
+## Google Colab и зафиксированный прогон
 
-~~~sh
-df -h .
-rm -rf data/wikiomnia_raw data/wikiomnia_parquet spark_tmp
-df -h .
-~~~
+В Colab можно клонировать репозиторий, установить Java 17 и зависимости и выполнить команды выше из корня репозитория. Ноутбук [colab_spark_etl.ipynb](../notebooks/colab_spark_etl.ipynb) содержит дополнительные ячейки проверки и очистки; его текущие ячейки подготовки рассчитаны на отдельный пакет, поэтому команды выше позволяют запустить код непосредственно из репозитория. Параметры в ноутбуке могут отличаться от зафиксированного прогона.
 
-В Windows PowerShell выполните из каталога пакета:
+В сохранённом результате использованы Spark 3.5.10, `local[4]`, Java 17, 2 CPU, 13.61 GB RAM, 4g памяти драйвера и 24 shuffle-партиции. Полный ETL занял **3 066,12 с**; исходные 14,63 GB преобразованы в 4,64 GB Parquet с `snappy`. Метрики и графики находятся в [artifacts/spark_etl](../artifacts/spark_etl/); план и pruning — в [spark_dag_explain.txt](../artifacts/spark_etl/spark_dag_explain.txt).
 
-~~~powershell
-Get-PSDrive -Name (Get-Location).Drive.Name
-Remove-Item -Recurse -Force data/wikiomnia_raw,data/wikiomnia_parquet,spark_tmp
-Get-PSDrive -Name (Get-Location).Drive.Name
-~~~
+Перед очисткой сохраните нужные артефакты вне временной среды. На [снимке](screenshots/05_colab_cleanup_cell.jpg) показана ячейка очистки временных данных в Colab (по итогам запуска занятый объём на диске снижен с 19.3 до 1.3 GB). В локальном окружении проверяйте пути перед удалением: исходные файлы и Parquet могут понадобиться для повторных запусков.
 
-## Скриншоты для `docs/screenshots/`
+## Скриншоты
 
-1. `01_wikiomnia_download.png` — итог загрузки и манифеста с 18 проверенными файлами, 14,63 ГБ и выполненным порогом 10 ГБ.
-2. `02_spark_etl_dag.png` — версия PySpark 3.5, вывод этапов ETL и план из `spark_dag_explain.txt` или DAG задания в Spark UI.
-3. `03_parquet_partitions.png` — каталоги `batch_id=…`, объёмы JSONL и Parquet и коэффициент сжатия полного прогона.
-4. `04_charts_and_leakage.png` — три графика и вывод проверки с 0% утечки заголовков и 100% покрытия оценки.
-5. `05_disk_cleanup.png` — объём диска до и после очистки и сообщение об удалении среды Colab или завершённая локальная очистка.
-6. `06_github_pr.png` — PR в `main` и вкладка Commits с автором `@tolstomyshechka`.
-
-## Git и Pull Request для `@tolstomyshechka`
-
-Выполните команды в Bash или Git Bash. Укажите абсолютные пути к распакованному пакету, шести файлам отчёта и папке со скриншотами. Для Colab сначала распакуйте `bogdan_spark_results.zip` в папку отчёта. Снимок открытого PR добавьте отдельным коммитом после его создания.
-
-~~~bash
-HANDOFF_DIR="$HOME/Downloads/bogdan_spark_etl"
-RESULTS_DIR="$HANDOFF_DIR/artifacts/spark_etl"
-SCREENSHOTS_DIR="$HOME/Downloads/spark-screenshots"
-
-git clone https://github.com/kkropachev12/netology-automl-bigdata.git
-cd netology-automl-bigdata
-git switch -c feat/spark-etl-local origin/main
-git config user.name
-git config user.email
-~~~
-
-Убедитесь, что имя соответствует вашему профилю, а почта привязана к аккаунту `@tolstomyshechka`. При необходимости задайте их в этом репозитории. Значения можно взять в настройках своего аккаунта, включая адрес GitHub `noreply`.
-
-~~~bash
-git config --local user.name "ИМЯ_В_GITHUB"
-git config --local user.email "ПОДТВЕРЖДЁННЫЙ_АДРЕС"
-git var GIT_AUTHOR_IDENT
-
-mkdir -p src/automl_bigdata/spark tests notebooks artifacts/spark_etl docs/screenshots
-cp "$HANDOFF_DIR"/spark/{__init__,download_wikiomnia,etl_wikiomnia,etl_transforms,etl_charts}.py src/automl_bigdata/spark/
-cp "$HANDOFF_DIR/tests/test_spark_etl.py" tests/
-cp "$HANDOFF_DIR/notebooks/colab_spark_etl.ipynb" notebooks/
-cp "$HANDOFF_DIR/RUNBOOK_BOGDAN_LOCAL_COLAB.md" docs/spark_etl_local_colab_runbook.md
-cp "$RESULTS_DIR"/{spark_benchmark_metrics.json,spark_dag_explain.txt,download_manifest.json,compression_benchmark.png,cache_speedup.png,eda_distributions.png} artifacts/spark_etl/
-cp "$SCREENSHOTS_DIR"/{01_wikiomnia_download,02_spark_etl_dag,03_parquet_partitions,04_charts_and_leakage,05_disk_cleanup}.png docs/screenshots/
-git add src/automl_bigdata/spark tests/test_spark_etl.py notebooks/colab_spark_etl.ipynb artifacts/spark_etl docs/screenshots docs/spark_etl_local_colab_runbook.md
-git diff --cached --name-only
-git commit -m "Add local WikiOmnia Spark ETL and benchmarks"
-git show --no-patch --format='%an <%ae>'
-git push -u origin feat/spark-etl-local
-gh pr create --base main --head feat/spark-etl-local --title "WikiOmnia ETL на Spark 3.5" --body "Локальный и Colab-прогон, Parquet, метрики и скриншоты."
-~~~
-
-Откройте PR в GitHub, проверьте, что коммит связан с `@tolstomyshechka`, и сохраните снимок `06_github_pr.png`. Добавьте его в тот же PR.
-
-~~~bash
-cp "$SCREENSHOTS_DIR/06_github_pr.png" docs/screenshots/
-git add docs/screenshots/06_github_pr.png
-git commit -m "Add Spark ETL pull request screenshot"
-git push
-~~~
-
-### Что нельзя коммитить
-
-- Сырые JSONL (14,63 ГБ) и любые Parquet-файлы.
-- `.env`, токены и ключи.
-- `bogdan_spark_etl.zip` и `bogdan_spark_results.zip`.
+1. [Загрузка WikiOmnia](screenshots/01_wikiomnia_download.png).
+2. [Текстовый физический план Spark (`explain()`) с `PartitionFilters`](screenshots/02_spark_etl_dag.png).
+3. [Партиции Parquet](screenshots/03_parquet_partitions.png).
+4. [JSON проверки размеров выборок и отсутствия утечки: `title_overlap = 0`, `eval_title_coverage = 1.0`](screenshots/04_charts_and_leakage.png).
+5. [Ячейка очистки временных данных в Colab (по итогам запуска занятый объём на диске снижен с 19.3 до 1.3 GB)](screenshots/05_colab_cleanup_cell.jpg).
+6. [Pull request](screenshots/06_github_pr.png).
