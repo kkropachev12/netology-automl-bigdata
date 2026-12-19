@@ -1,0 +1,386 @@
+{
+  "benchmark_fraction": 0.15,
+  "final_codec": "snappy",
+  "spark_version": "3.5.10",
+  "spark_ui_url": "http://583dba97d866:4040",
+  "environment": {
+    "spark_version": "3.5.10",
+    "java_version": "17.0.21.1",
+    "python_version": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_cores": 2,
+    "total_ram_gb": 13.605818368,
+    "master": "local[4]",
+    "driver_memory": "4g",
+    "shuffle_partitions": 24,
+    "sample_limit": null,
+    "is_colab": true
+  },
+  "stage_timings_seconds": {
+    "clean_and_write": 2025.9092194869995,
+    "compression_benchmark": 159.53807296000014,
+    "cache_benchmark": 74.16480681499979,
+    "partitioning_benchmark": 31.57597520699983,
+    "splits_and_verify": 261.82616640500055,
+    "eda": 509.69366734899995,
+    "charts": 1.7034837660003177,
+    "total_seconds": 3066.1152889219998
+  },
+  "funnel": {
+    "raw_rows": 7327677,
+    "non_null_rows": 7327666,
+    "filtered_rows": 7173256,
+    "dedup_rows": 6221057,
+    "unique_titles": 2419053
+  },
+  "compression": {
+    "none": {
+      "size_bytes": 1898933162,
+      "rows": 934395,
+      "write_seconds": 46.56068711900025,
+      "read_seconds": 7.423068052999952,
+      "size_mb": 1898.933162,
+      "size_reduction_pct": 0.0
+    },
+    "snappy": {
+      "size_bytes": 739467851,
+      "rows": 934395,
+      "write_seconds": 44.57678745599969,
+      "read_seconds": 9.12779803400008,
+      "size_mb": 739.467851,
+      "size_reduction_pct": 61.05877416869294
+    },
+    "zstd": {
+      "size_bytes": 404428928,
+      "rows": 934395,
+      "write_seconds": 46.25689867899928,
+      "read_seconds": 5.168131426999935,
+      "size_mb": 404.428928,
+      "size_reduction_pct": 78.70230842806252
+    }
+  },
+  "cache": {
+    "no_cache_seconds": [
+      1.2189533219998339,
+      13.985620350999852,
+      3.232862703000137
+    ],
+    "cached_seconds": [
+      2.4525854619996608,
+      3.2419940919999135,
+      3.3426979560008476
+    ],
+    "no_cache_total_seconds": 18.437436375999823,
+    "cached_total_seconds": 9.037277510000422,
+    "speedup": 2.040153835665379,
+    "materialization_seconds": 46.499889321999945,
+    "cache_fraction": 0.15,
+    "storage_level": "MEMORY_AND_DISK"
+  },
+  "partitioning": {
+    "partition_column": "batch_id",
+    "batch_id": "batch10",
+    "full_scan_rows": 6221057,
+    "pruned_rows": 401230,
+    "full_scan_seconds": 29.737860070999886,
+    "pruned_seconds": 1.8215602970003602,
+    "speedup": 16.32548761628724
+  },
+  "splits": {
+    "sft_train_rows": 25000,
+    "eval_test_rows": 500,
+    "rag_corpus_rows": 100000,
+    "eval_titles_in_rag": 500,
+    "title_overlap": 0,
+    "eval_title_coverage": 1.0,
+    "seed": 42,
+    "rag_corpus_max_size": 100000
+  },
+  "eda": {
+    "batch_rows": [
+      {
+        "batch_id": "batch10",
+        "count": 401230
+      },
+      {
+        "batch_id": "batch11",
+        "count": 251480
+      },
+      {
+        "batch_id": "batch12",
+        "count": 235868
+      },
+      {
+        "batch_id": "batch13",
+        "count": 331969
+      },
+      {
+        "batch_id": "batch14",
+        "count": 265113
+      },
+      {
+        "batch_id": "batch15",
+        "count": 236063
+      },
+      {
+        "batch_id": "batch16",
+        "count": 347693
+      },
+      {
+        "batch_id": "batch17",
+        "count": 398658
+      },
+      {
+        "batch_id": "batch18",
+        "count": 446326
+      },
+      {
+        "batch_id": "batch19",
+        "count": 444053
+      },
+      {
+        "batch_id": "batch20",
+        "count": 422198
+      },
+      {
+        "batch_id": "batch3",
+        "count": 231414
+      },
+      {
+        "batch_id": "batch4",
+        "count": 223446
+      },
+      {
+        "batch_id": "batch5",
+        "count": 231587
+      },
+      {
+        "batch_id": "batch6",
+        "count": 447122
+      },
+      {
+        "batch_id": "batch7",
+        "count": 430333
+      },
+      {
+        "batch_id": "batch8",
+        "count": 441751
+      },
+      {
+        "batch_id": "batch9",
+        "count": 434753
+      }
+    ],
+    "text_lengths": {
+      "summary": {
+        "min": 80,
+        "max": 57365,
+        "avg": 431.449820022546,
+        "stddev": 538.8727799007564,
+        "histogram": [
+          {
+            "left": 0,
+            "right": 80,
+            "count": 0
+          },
+          {
+            "left": 80,
+            "right": 250,
+            "count": 2925274
+          },
+          {
+            "left": 250,
+            "right": 500,
+            "count": 1840179
+          },
+          {
+            "left": 500,
+            "right": 1000,
+            "count": 917201
+          },
+          {
+            "left": 1000,
+            "right": 2000,
+            "count": 422834
+          },
+          {
+            "left": 2000,
+            "right": 4000,
+            "count": 101765
+          },
+          {
+            "left": 4000,
+            "right": null,
+            "count": 13804
+          }
+        ]
+      },
+      "question": {
+        "min": 12,
+        "max": 1076,
+        "avg": 52.074365979929134,
+        "stddev": 21.794124841578938,
+        "histogram": [
+          {
+            "left": 0,
+            "right": 12,
+            "count": 0
+          },
+          {
+            "left": 12,
+            "right": 25,
+            "count": 226716
+          },
+          {
+            "left": 25,
+            "right": 50,
+            "count": 3111035
+          },
+          {
+            "left": 50,
+            "right": 75,
+            "count": 2025927
+          },
+          {
+            "left": 75,
+            "right": 100,
+            "count": 647253
+          },
+          {
+            "left": 100,
+            "right": 150,
+            "count": 195186
+          },
+          {
+            "left": 150,
+            "right": null,
+            "count": 14940
+          }
+        ]
+      },
+      "answer": {
+        "min": 3,
+        "max": 588,
+        "avg": 24.306104895036327,
+        "stddev": 16.744046683436665,
+        "histogram": [
+          {
+            "left": 0,
+            "right": 3,
+            "count": 0
+          },
+          {
+            "left": 3,
+            "right": 10,
+            "count": 752617
+          },
+          {
+            "left": 10,
+            "right": 25,
+            "count": 3074262
+          },
+          {
+            "left": 25,
+            "right": 50,
+            "count": 1902195
+          },
+          {
+            "left": 50,
+            "right": 100,
+            "count": 472043
+          },
+          {
+            "left": 100,
+            "right": 200,
+            "count": 19301
+          },
+          {
+            "left": 200,
+            "right": null,
+            "count": 639
+          }
+        ]
+      }
+    },
+    "top_categories": [
+      {
+        "category": "Персоналии по алфавиту",
+        "count": 2904453
+      },
+      {
+        "category": "Страницы, использующие волшебные ссылки ISBN",
+        "count": 1566929
+      },
+      {
+        "category": "Википедия:Страницы с картами",
+        "count": 1306544
+      },
+      {
+        "category": "Википедия:Статьи с некорректным использованием шаблонов:Cite web (не указан язык)",
+        "count": 1249305
+      },
+      {
+        "category": "Википедия:Биографии современников",
+        "count": 1158724
+      },
+      {
+        "category": "Википедия:Статьи с источниками из Викиданных",
+        "count": 802018
+      },
+      {
+        "category": "Спортсмены по алфавиту",
+        "count": 637055
+      },
+      {
+        "category": "Населённые пункты по алфавиту",
+        "count": 624656
+      },
+      {
+        "category": "Википедия:Статьи с нерабочими ссылками",
+        "count": 559028
+      },
+      {
+        "category": "Статьи о населённых пунктах без категории на Викискладе",
+        "count": 414553
+      },
+      {
+        "category": "Википедия:Статьи без изображений (страна: Россия)",
+        "count": 364545
+      },
+      {
+        "category": "Учёные по алфавиту",
+        "count": 343908
+      },
+      {
+        "category": "Википедия:Страницы с ежедневно совершаемой нулевой правкой",
+        "count": 284960
+      },
+      {
+        "category": "Футболисты по алфавиту",
+        "count": 278805
+      },
+      {
+        "category": "Википедия:Ссылка на Викисклад непосредственно в статье",
+        "count": 255661
+      }
+    ]
+  },
+  "storage": {
+    "raw_input_bytes": 14634332336,
+    "raw_input_gb": 14.634332336,
+    "raw_file_count": 18,
+    "clean_parquet_bytes": 4640044663,
+    "clean_parquet_gb": 4.640044663,
+    "splits_parquet_bytes": 84557401,
+    "overall_compression_ratio": 3.1539205759580424,
+    "overall_size_reduction_pct": 68.29343111482008
+  },
+  "transformations_verified": {
+    "format_conversion": true,
+    "explicit_schema": true,
+    "compression": true,
+    "partitioning": true,
+    "caching": true,
+    "dag_explain": true
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "dataset": "RussianNLP/wikiomnia",
+  "config": "wikiomnia_ruT5_raw_train",
+  "license": "Apache-2.0",
+  "generated_at_utc": "2026-12-18T17:57:25.140070+00:00",
+  "output_dir": "/content/data/wikiomnia_raw",
+  "requested_batches": [
+    "batch3",
+    "batch4",
+    "batch5",
+    "batch6",
+    "batch7",
+    "batch8",
+    "batch9",
+    "batch10",
+    "batch11",
+    "batch12",
+    "batch13",
+    "batch14",
+    "batch15",
+    "batch16",
+    "batch17",
+    "batch18",
+    "batch19",
+    "batch20"
+  ],
+  "file_count": 18,
+  "verified_count": 18,
+  "total_expected_bytes": 14634332336,
+  "total_actual_bytes": 14634332336,
+  "total_gb": 14.634332336,
+  "total_gib": 13.62928406894207,
+  "meets_10gb_threshold": true,
+  "files": [
+    {
+      "batch_id": "batch3",
+      "filename": "wikiomnia_ruT5_raw_train_batch3.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch3.json",
+      "expected_bytes": 628479392,
+      "actual_bytes": 628479392,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:29:41.874749+00:00"
+    },
+    {
+      "batch_id": "batch4",
+      "filename": "wikiomnia_ruT5_raw_train_batch4.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch4.json",
+      "expected_bytes": 585764425,
+      "actual_bytes": 585764425,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:29:41.156750+00:00"
+    },
+    {
+      "batch_id": "batch5",
+      "filename": "wikiomnia_ruT5_raw_train_batch5.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch5.json",
+      "expected_bytes": 568495456,
+      "actual_bytes": 568495456,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:29:48.408735+00:00"
+    },
+    {
+      "batch_id": "batch6",
+      "filename": "wikiomnia_ruT5_raw_train_batch6.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch6.json",
+      "expected_bytes": 1047652428,
+      "actual_bytes": 1047652428,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:29:55.072720+00:00"
+    },
+    {
+      "batch_id": "batch7",
+      "filename": "wikiomnia_ruT5_raw_train_batch7.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch7.json",
+      "expected_bytes": 1001988909,
+      "actual_bytes": 1001988909,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:30:01.767705+00:00"
+    },
+    {
+      "batch_id": "batch8",
+      "filename": "wikiomnia_ruT5_raw_train_batch8.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch8.json",
+      "expected_bytes": 1003385470,
+      "actual_bytes": 1003385470,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:30:08.788689+00:00"
+    },
+    {
+      "batch_id": "batch9",
+      "filename": "wikiomnia_ruT5_raw_train_batch9.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch9.json",
+      "expected_bytes": 1011477034,
+      "actual_bytes": 1011477034,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:30:11.725682+00:00"
+    },
+    {
+      "batch_id": "batch10",
+      "filename": "wikiomnia_ruT5_raw_train_batch10.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch10.json",
+      "expected_bytes": 907969183,
+      "actual_bytes": 907969183,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:30:17.814669+00:00"
+    },
+    {
+      "batch_id": "batch11",
+      "filename": "wikiomnia_ruT5_raw_train_batch11.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch11.json",
+      "expected_bytes": 561105782,
+      "actual_bytes": 561105782,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:30:17.878669+00:00"
+    },
+    {
+      "batch_id": "batch12",
+      "filename": "wikiomnia_ruT5_raw_train_batch12.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch12.json",
+      "expected_bytes": 519844253,
+      "actual_bytes": 519844253,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:30:24.956653+00:00"
+    },
+    {
+      "batch_id": "batch13",
+      "filename": "wikiomnia_ruT5_raw_train_batch13.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch13.json",
+      "expected_bytes": 817224196,
+      "actual_bytes": 817224196,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:30:24.879653+00:00"
+    },
+    {
+      "batch_id": "batch14",
+      "filename": "wikiomnia_ruT5_raw_train_batch14.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch14.json",
+      "expected_bytes": 628919326,
+      "actual_bytes": 628919326,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:30:30.457640+00:00"
+    },
+    {
+      "batch_id": "batch15",
+      "filename": "wikiomnia_ruT5_raw_train_batch15.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch15.json",
+      "expected_bytes": 556433806,
+      "actual_bytes": 556433806,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:30:29.986641+00:00"
+    },
+    {
+      "batch_id": "batch16",
+      "filename": "wikiomnia_ruT5_raw_train_batch16.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch16.json",
+      "expected_bytes": 827928948,
+      "actual_bytes": 827928948,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:30:52.222589+00:00"
+    },
+    {
+      "batch_id": "batch17",
+      "filename": "wikiomnia_ruT5_raw_train_batch17.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch17.json",
+      "expected_bytes": 930669753,
+      "actual_bytes": 930669753,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:30:39.444620+00:00"
+    },
+    {
+      "batch_id": "batch18",
+      "filename": "wikiomnia_ruT5_raw_train_batch18.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch18.json",
+      "expected_bytes": 1025978044,
+      "actual_bytes": 1025978044,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:30:53.135587+00:00"
+    },
+    {
+      "batch_id": "batch19",
+      "filename": "wikiomnia_ruT5_raw_train_batch19.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch19.json",
+      "expected_bytes": 1033798435,
+      "actual_bytes": 1033798435,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:31:01.633561+00:00"
+    },
+    {
+      "batch_id": "batch20",
+      "filename": "wikiomnia_ruT5_raw_train_batch20.json",
+      "url": "https://huggingface.co/datasets/RussianNLP/wikiomnia/resolve/main/dummy/wikiomnia_ruT5_raw_train/wikiomnia_ruT5_raw_train_batch20.json",
+      "expected_bytes": 977217496,
+      "actual_bytes": 977217496,
+      "status": "skipped",
+      "downloaded_at_utc": "2026-12-18T17:31:02.778558+00:00"
+    }
+  ]
+}
