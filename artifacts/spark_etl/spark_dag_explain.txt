@@ -1,0 +1,448 @@
+=== Cleaning and deterministic deduplication ===
+== Parsed Logical Plan ==
+'Project ['id, 'doc_id, 'title, 'norm_title, 'categories, 'summary, 'question, 'answer, 'batch_id]
++- Project [norm_title#61, norm_question#62, batch_id#84, title#85, question#86, summary#87, answer#88, categories#89, substring(md5(cast(concat_ws(, norm_title#61, norm_question#62) as binary)), 1, 16) AS id#98, substring(md5(cast(norm_title#61 as binary)), 1, 16) AS doc_id#99]
+   +- Project [norm_title#61, norm_question#62, row#80.batch_id AS batch_id#84, row#80.title AS title#85, row#80.question AS question#86, row#80.summary AS summary#87, row#80.answer AS answer#88, row#80.categories AS categories#89]
+      +- Aggregate [norm_title#61, norm_question#62], [norm_title#61, norm_question#62, min(struct(batch_id, batch_id#25, title, title#20, question, question#23, summary, summary#22, answer, answer#24, categories, categories#21)) AS row#80]
+         +- Project [title#20, categories#21, summary#22, question#23, answer#24, batch_id#25, lower(CASE WHEN Contains(title#20, Σ) THEN translate(regexp_replace(title#20, ((?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}][\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*)Σ(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}]), $1ς, 1), Σ, σ) ELSE title#20 END) AS norm_title#61, lower(CASE WHEN Contains(question#23, Σ) THEN translate(regexp_replace(question#23, ((?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}][\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*)Σ(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}]), $1ς, 1), Σ, σ) ELSE question#23 END) AS norm_question#62]
+            +- Filter (((((length(title#20) > 0) AND (length(summary#22) > 0)) AND (length(question#23) > 0)) AND (length(answer#24) > 0)) AND (((length(summary#22) >= 80) AND (length(question#23) >= 12)) AND (length(answer#24) >= 3)))
+               +- Project [regexp_replace(title#0, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS title#20, regexp_replace(categories#1, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS categories#21, regexp_replace(summary#2, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS summary#22, regexp_replace(question#3, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS question#23, regexp_replace(answer#4, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS answer#24, regexp_replace(batch_id#12, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS batch_id#25]
+                  +- Project [title#0, categories#1, summary#2, question#3, answer#4, regexp_extract(input_file_name(), _(batch[^/]+)\.json$, 1) AS batch_id#12]
+                     +- Relation [title#0,categories#1,summary#2,question#3,answer#4,batch_id#5] json
+
+== Analyzed Logical Plan ==
+id: string, doc_id: string, title: string, norm_title: string, categories: string, summary: string, question: string, answer: string, batch_id: string
+Project [id#98, doc_id#99, title#85, norm_title#61, categories#89, summary#87, question#86, answer#88, batch_id#84]
++- Project [norm_title#61, norm_question#62, batch_id#84, title#85, question#86, summary#87, answer#88, categories#89, substring(md5(cast(concat_ws(, norm_title#61, norm_question#62) as binary)), 1, 16) AS id#98, substring(md5(cast(norm_title#61 as binary)), 1, 16) AS doc_id#99]
+   +- Project [norm_title#61, norm_question#62, row#80.batch_id AS batch_id#84, row#80.title AS title#85, row#80.question AS question#86, row#80.summary AS summary#87, row#80.answer AS answer#88, row#80.categories AS categories#89]
+      +- Aggregate [norm_title#61, norm_question#62], [norm_title#61, norm_question#62, min(struct(batch_id, batch_id#25, title, title#20, question, question#23, summary, summary#22, answer, answer#24, categories, categories#21)) AS row#80]
+         +- Project [title#20, categories#21, summary#22, question#23, answer#24, batch_id#25, lower(CASE WHEN Contains(title#20, Σ) THEN translate(regexp_replace(title#20, ((?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}][\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*)Σ(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}]), $1ς, 1), Σ, σ) ELSE title#20 END) AS norm_title#61, lower(CASE WHEN Contains(question#23, Σ) THEN translate(regexp_replace(question#23, ((?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}][\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*)Σ(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}]), $1ς, 1), Σ, σ) ELSE question#23 END) AS norm_question#62]
+            +- Filter (((((length(title#20) > 0) AND (length(summary#22) > 0)) AND (length(question#23) > 0)) AND (length(answer#24) > 0)) AND (((length(summary#22) >= 80) AND (length(question#23) >= 12)) AND (length(answer#24) >= 3)))
+               +- Project [regexp_replace(title#0, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS title#20, regexp_replace(categories#1, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS categories#21, regexp_replace(summary#2, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS summary#22, regexp_replace(question#3, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS question#23, regexp_replace(answer#4, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS answer#24, regexp_replace(batch_id#12, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS batch_id#25]
+                  +- Project [title#0, categories#1, summary#2, question#3, answer#4, regexp_extract(input_file_name(), _(batch[^/]+)\.json$, 1) AS batch_id#12]
+                     +- Relation [title#0,categories#1,summary#2,question#3,answer#4,batch_id#5] json
+
+== Optimized Logical Plan ==
+Project [substring(md5(cast(concat_ws(, norm_title#61, norm_question#62) as binary)), 1, 16) AS id#98, substring(md5(cast(norm_title#61 as binary)), 1, 16) AS doc_id#99, row#80.title AS title#85, norm_title#61, row#80.categories AS categories#89, row#80.summary AS summary#87, row#80.question AS question#86, row#80.answer AS answer#88, row#80.batch_id AS batch_id#84]
++- Aggregate [norm_title#61, norm_question#62], [norm_title#61, norm_question#62, min(struct(batch_id, batch_id#25, title, title#20, question, question#23, summary, summary#22, answer, answer#24, categories, categories#21)) AS row#80]
+   +- Project [title#20, categories#21, summary#22, question#23, answer#24, batch_id#25, lower(CASE WHEN Contains(title#20, Σ) THEN translate(regexp_replace(title#20, ((?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}][\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*)Σ(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}]), $1ς, 1), Σ, σ) ELSE title#20 END) AS norm_title#61, lower(CASE WHEN Contains(question#23, Σ) THEN translate(regexp_replace(question#23, ((?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}][\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*)Σ(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}]), $1ς, 1), Σ, σ) ELSE question#23 END) AS norm_question#62]
+      +- Project [regexp_replace(title#0, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS title#20, regexp_replace(categories#1, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS categories#21, regexp_replace(summary#2, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS summary#22, regexp_replace(question#3, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS question#23, regexp_replace(answer#4, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS answer#24, regexp_replace(batch_id#12, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS batch_id#25]
+         +- Filter ((((isnotnull(title#0) AND isnotnull(summary#2)) AND isnotnull(question#3)) AND isnotnull(answer#4)) AND (((((length(regexp_replace(title#0, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) > 0) AND (length(regexp_replace(summary#2, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) > 0)) AND (length(regexp_replace(question#3, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) > 0)) AND (length(regexp_replace(answer#4, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) > 0)) AND (((length(regexp_replace(summary#2, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) >= 80) AND (length(regexp_replace(question#3, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) >= 12)) AND (length(regexp_replace(answer#4, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) >= 3))))
+            +- Project [title#0, categories#1, summary#2, question#3, answer#4, regexp_extract(input_file_name(), _(batch[^/]+)\.json$, 1) AS batch_id#12]
+               +- Relation [title#0,categories#1,summary#2,question#3,answer#4,batch_id#5] json
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Project [substring(md5(cast(concat_ws(, norm_title#61, norm_question#62) as binary)), 1, 16) AS id#98, substring(md5(cast(norm_title#61 as binary)), 1, 16) AS doc_id#99, row#80.title AS title#85, norm_title#61, row#80.categories AS categories#89, row#80.summary AS summary#87, row#80.question AS question#86, row#80.answer AS answer#88, row#80.batch_id AS batch_id#84]
+   +- SortAggregate(key=[norm_title#61, norm_question#62], functions=[min(struct(batch_id, batch_id#25, title, title#20, question, question#23, summary, summary#22, answer, answer#24, categories, categories#21))], output=[norm_title#61, norm_question#62, row#80])
+      +- Sort [norm_title#61 ASC NULLS FIRST, norm_question#62 ASC NULLS FIRST], false, 0
+         +- Exchange hashpartitioning(norm_title#61, norm_question#62, 24), ENSURE_REQUIREMENTS, [plan_id=3558]
+            +- SortAggregate(key=[norm_title#61, norm_question#62], functions=[partial_min(struct(batch_id, batch_id#25, title, title#20, question, question#23, summary, summary#22, answer, answer#24, categories, categories#21))], output=[norm_title#61, norm_question#62, min#130])
+               +- Sort [norm_title#61 ASC NULLS FIRST, norm_question#62 ASC NULLS FIRST], false, 0
+                  +- Project [title#20, categories#21, summary#22, question#23, answer#24, batch_id#25, lower(CASE WHEN Contains(title#20, Σ) THEN translate(regexp_replace(title#20, ((?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}][\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*)Σ(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}]), $1ς, 1), Σ, σ) ELSE title#20 END) AS norm_title#61, lower(CASE WHEN Contains(question#23, Σ) THEN translate(regexp_replace(question#23, ((?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}][\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*)Σ(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}]), $1ς, 1), Σ, σ) ELSE question#23 END) AS norm_question#62]
+                     +- Project [regexp_replace(title#0, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS title#20, regexp_replace(categories#1, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS categories#21, regexp_replace(summary#2, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS summary#22, regexp_replace(question#3, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS question#23, regexp_replace(answer#4, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS answer#24, regexp_replace(batch_id#12, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS batch_id#25]
+                        +- Filter ((((isnotnull(title#0) AND isnotnull(summary#2)) AND isnotnull(question#3)) AND isnotnull(answer#4)) AND (((((length(regexp_replace(title#0, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) > 0) AND (length(regexp_replace(summary#2, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) > 0)) AND (length(regexp_replace(question#3, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) > 0)) AND (length(regexp_replace(answer#4, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) > 0)) AND (((length(regexp_replace(summary#2, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) >= 80) AND (length(regexp_replace(question#3, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) >= 12)) AND (length(regexp_replace(answer#4, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) >= 3))))
+                           +- Project [title#0, categories#1, summary#2, question#3, answer#4, regexp_extract(input_file_name(), _(batch[^/]+)\.json$, 1) AS batch_id#12]
+                              +- FileScan json [title#0,categories#1,summary#2,question#3,answer#4] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(18 paths)[file:/content/data/wikiomnia_raw/wikiomnia_ruT5_raw_train_batch10.jso..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<title:string,categories:string,summary:string,question:string,answer:string>
+
+== Physical Plan ==
+AdaptiveSparkPlan (12)
++- Project (11)
+   +- SortAggregate (10)
+      +- Sort (9)
+         +- Exchange (8)
+            +- SortAggregate (7)
+               +- Sort (6)
+                  +- Project (5)
+                     +- Project (4)
+                        +- Filter (3)
+                           +- Project (2)
+                              +- Scan json  (1)
+
+
+(1) Scan json 
+Output [5]: [title#0, categories#1, summary#2, question#3, answer#4]
+Batched: false
+Location: InMemoryFileIndex [file:/content/data/wikiomnia_raw/wikiomnia_ruT5_raw_train_batch10.json, ... 17 entries]
+ReadSchema: struct<title:string,categories:string,summary:string,question:string,answer:string>
+
+(2) Project
+Output [6]: [title#0, categories#1, summary#2, question#3, answer#4, regexp_extract(input_file_name(), _(batch[^/]+)\.json$, 1) AS batch_id#12]
+Input [5]: [title#0, categories#1, summary#2, question#3, answer#4]
+
+(3) Filter
+Input [6]: [title#0, categories#1, summary#2, question#3, answer#4, batch_id#12]
+Condition : ((((isnotnull(title#0) AND isnotnull(summary#2)) AND isnotnull(question#3)) AND isnotnull(answer#4)) AND (((((length(regexp_replace(title#0, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) > 0) AND (length(regexp_replace(summary#2, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) > 0)) AND (length(regexp_replace(question#3, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) > 0)) AND (length(regexp_replace(answer#4, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) > 0)) AND (((length(regexp_replace(summary#2, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) >= 80) AND (length(regexp_replace(question#3, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) >= 12)) AND (length(regexp_replace(answer#4, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1)) >= 3))))
+
+(4) Project
+Output [6]: [regexp_replace(title#0, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS title#20, regexp_replace(categories#1, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS categories#21, regexp_replace(summary#2, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS summary#22, regexp_replace(question#3, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS question#23, regexp_replace(answer#4, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS answer#24, regexp_replace(batch_id#12, ^[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\x09-\x0d\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+\z, , 1) AS batch_id#25]
+Input [6]: [title#0, categories#1, summary#2, question#3, answer#4, batch_id#12]
+
+(5) Project
+Output [8]: [title#20, categories#21, summary#22, question#23, answer#24, batch_id#25, lower(CASE WHEN Contains(title#20, Σ) THEN translate(regexp_replace(title#20, ((?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}][\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*)Σ(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}]), $1ς, 1), Σ, σ) ELSE title#20 END) AS norm_title#61, lower(CASE WHEN Contains(question#23, Σ) THEN translate(regexp_replace(question#23, ((?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}][\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*)Σ(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a]*(?![\p{Mn}\p{Me}\p{Cf}\p{Lm}\p{Sk}'.:\u00b7\u0387\u055f\u05f4\u2018\u2019\u2024\u2027\ufe13\ufe52\ufe55\uff07\uff0e\uff1a])[\p{javaLowerCase}\p{javaUpperCase}\p{Lt}]), $1ς, 1), Σ, σ) ELSE question#23 END) AS norm_question#62]
+Input [6]: [title#20, categories#21, summary#22, question#23, answer#24, batch_id#25]
+
+(6) Sort
+Input [8]: [title#20, categories#21, summary#22, question#23, answer#24, batch_id#25, norm_title#61, norm_question#62]
+Arguments: [norm_title#61 ASC NULLS FIRST, norm_question#62 ASC NULLS FIRST], false, 0
+
+(7) SortAggregate
+Input [8]: [title#20, categories#21, summary#22, question#23, answer#24, batch_id#25, norm_title#61, norm_question#62]
+Keys [2]: [norm_title#61, norm_question#62]
+Functions [1]: [partial_min(struct(batch_id, batch_id#25, title, title#20, question, question#23, summary, summary#22, answer, answer#24, categories, categories#21))]
+Aggregate Attributes [1]: [min#129]
+Results [3]: [norm_title#61, norm_question#62, min#130]
+
+(8) Exchange
+Input [3]: [norm_title#61, norm_question#62, min#130]
+Arguments: hashpartitioning(norm_title#61, norm_question#62, 24), ENSURE_REQUIREMENTS, [plan_id=3558]
+
+(9) Sort
+Input [3]: [norm_title#61, norm_question#62, min#130]
+Arguments: [norm_title#61 ASC NULLS FIRST, norm_question#62 ASC NULLS FIRST], false, 0
+
+(10) SortAggregate
+Input [3]: [norm_title#61, norm_question#62, min#130]
+Keys [2]: [norm_title#61, norm_question#62]
+Functions [1]: [min(struct(batch_id, batch_id#25, title, title#20, question, question#23, summary, summary#22, answer, answer#24, categories, categories#21))]
+Aggregate Attributes [1]: [min(struct(batch_id, batch_id#25, title, title#20, question, question#23, summary, summary#22, answer, answer#24, categories, categories#21))#79]
+Results [3]: [norm_title#61, norm_question#62, min(struct(batch_id, batch_id#25, title, title#20, question, question#23, summary, summary#22, answer, answer#24, categories, categories#21))#79 AS row#80]
+
+(11) Project
+Output [9]: [substring(md5(cast(concat_ws(, norm_title#61, norm_question#62) as binary)), 1, 16) AS id#98, substring(md5(cast(norm_title#61 as binary)), 1, 16) AS doc_id#99, row#80.title AS title#85, norm_title#61, row#80.categories AS categories#89, row#80.summary AS summary#87, row#80.question AS question#86, row#80.answer AS answer#88, row#80.batch_id AS batch_id#84]
+Input [3]: [norm_title#61, norm_question#62, row#80]
+
+(12) AdaptiveSparkPlan
+Output [9]: [id#98, doc_id#99, title#85, norm_title#61, categories#89, summary#87, question#86, answer#88, batch_id#84]
+Arguments: isFinalPlan=false
+
+
+
+=== Partition-pruned scan ===
+== Parsed Logical Plan ==
+'Filter ('batch_id = batch10)
++- Relation [id#138,doc_id#139,title#140,norm_title#141,categories#142,summary#143,question#144,answer#145,batch_id#146] parquet
+
+== Analyzed Logical Plan ==
+id: string, doc_id: string, title: string, norm_title: string, categories: string, summary: string, question: string, answer: string, batch_id: string
+Filter (batch_id#146 = batch10)
++- Relation [id#138,doc_id#139,title#140,norm_title#141,categories#142,summary#143,question#144,answer#145,batch_id#146] parquet
+
+== Optimized Logical Plan ==
+Filter (isnotnull(batch_id#146) AND (batch_id#146 = batch10))
++- Relation [id#138,doc_id#139,title#140,norm_title#141,categories#142,summary#143,question#144,answer#145,batch_id#146] parquet
+
+== Physical Plan ==
+*(1) ColumnarToRow
++- FileScan parquet [id#138,doc_id#139,title#140,norm_title#141,categories#142,summary#143,question#144,answer#145,batch_id#146] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/data/wikiomnia_parquet/wikiomnia_clean.parquet], PartitionFilters: [isnotnull(batch_id#146), (batch_id#146 = batch10)], PushedFilters: [], ReadSchema: struct<id:string,doc_id:string,title:string,norm_title:string,categories:string,summary:string,qu...
+
+== Physical Plan ==
+* ColumnarToRow (2)
++- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [9]: [id#138, doc_id#139, title#140, norm_title#141, categories#142, summary#143, question#144, answer#145, batch_id#146]
+Batched: true
+Location: InMemoryFileIndex [file:/content/data/wikiomnia_parquet/wikiomnia_clean.parquet]
+PartitionFilters: [isnotnull(batch_id#146), (batch_id#146 = batch10)]
+ReadSchema: struct<id:string,doc_id:string,title:string,norm_title:string,categories:string,summary:string,question:string,answer:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [9]: [id#138, doc_id#139, title#140, norm_title#141, categories#142, summary#143, question#144, answer#145, batch_id#146]
+
+
+
+=== Cache aggregation ===
+== Parsed Logical Plan ==
+'Aggregate ['batch_id], ['batch_id, avg(length('question)) AS mean_question_length#665]
++- Sample 0.0, 0.15, false, 42
+   +- Relation [id#138,doc_id#139,title#140,norm_title#141,categories#142,summary#143,question#144,answer#145,batch_id#146] parquet
+
+== Analyzed Logical Plan ==
+batch_id: string, mean_question_length: double
+Aggregate [batch_id#146], [batch_id#146, avg(length(question#144)) AS mean_question_length#665]
++- Sample 0.0, 0.15, false, 42
+   +- Relation [id#138,doc_id#139,title#140,norm_title#141,categories#142,summary#143,question#144,answer#145,batch_id#146] parquet
+
+== Optimized Logical Plan ==
+Aggregate [batch_id#146], [batch_id#146, avg(length(question#144)) AS mean_question_length#665]
++- Project [question#144, batch_id#146]
+   +- InMemoryRelation [id#138, doc_id#139, title#140, norm_title#141, categories#142, summary#143, question#144, answer#145, batch_id#146], StorageLevel(disk, memory, 1 replicas)
+         +- *(1) Sample 0.0, 0.15, false, 42
+            +- *(1) ColumnarToRow
+               +- FileScan parquet [id#138,doc_id#139,title#140,norm_title#141,categories#142,summary#143,question#144,answer#145,batch_id#146] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/data/wikiomnia_parquet/wikiomnia_clean.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:string,doc_id:string,title:string,norm_title:string,categories:string,summary:string,qu...
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(2) HashAggregate(keys=[batch_id#146], functions=[avg(length(question#144))], output=[batch_id#146, mean_question_length#665])
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 1
+         +- Exchange hashpartitioning(batch_id#146, 24), ENSURE_REQUIREMENTS, [plan_id=784]
+            +- *(1) HashAggregate(keys=[batch_id#146], functions=[partial_avg(length(question#144))], output=[batch_id#146, sum#1278, count#1279L])
+               +- TableCacheQueryStage 0
+                  +- InMemoryTableScan [question#144, batch_id#146]
+                        +- InMemoryRelation [id#138, doc_id#139, title#140, norm_title#141, categories#142, summary#143, question#144, answer#145, batch_id#146], StorageLevel(disk, memory, 1 replicas)
+                              +- *(1) Sample 0.0, 0.15, false, 42
+                                 +- *(1) ColumnarToRow
+                                    +- FileScan parquet [id#138,doc_id#139,title#140,norm_title#141,categories#142,summary#143,question#144,answer#145,batch_id#146] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/data/wikiomnia_parquet/wikiomnia_clean.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:string,doc_id:string,title:string,norm_title:string,categories:string,summary:string,qu...
++- == Initial Plan ==
+   HashAggregate(keys=[batch_id#146], functions=[avg(length(question#144))], output=[batch_id#146, mean_question_length#665])
+   +- Exchange hashpartitioning(batch_id#146, 24), ENSURE_REQUIREMENTS, [plan_id=758]
+      +- HashAggregate(keys=[batch_id#146], functions=[partial_avg(length(question#144))], output=[batch_id#146, sum#1278, count#1279L])
+         +- InMemoryTableScan [question#144, batch_id#146]
+               +- InMemoryRelation [id#138, doc_id#139, title#140, norm_title#141, categories#142, summary#143, question#144, answer#145, batch_id#146], StorageLevel(disk, memory, 1 replicas)
+                     +- *(1) Sample 0.0, 0.15, false, 42
+                        +- *(1) ColumnarToRow
+                           +- FileScan parquet [id#138,doc_id#139,title#140,norm_title#141,categories#142,summary#143,question#144,answer#145,batch_id#146] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/data/wikiomnia_parquet/wikiomnia_clean.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:string,doc_id:string,title:string,norm_title:string,categories:string,summary:string,qu...
+
+== Physical Plan ==
+AdaptiveSparkPlan (15)
++- == Final Plan ==
+   * HashAggregate (11)
+   +- AQEShuffleRead (10)
+      +- ShuffleQueryStage (9), Statistics(sizeInBytes=4.3 KiB, rowCount=111)
+         +- Exchange (8)
+            +- * HashAggregate (7)
+               +- TableCacheQueryStage (6), Statistics(sizeInBytes=1810.2 MiB, rowCount=9.34E+5)
+                  +- InMemoryTableScan (1)
+                        +- InMemoryRelation (2)
+                              +- * Sample (5)
+                                 +- * ColumnarToRow (4)
+                                    +- Scan parquet  (3)
++- == Initial Plan ==
+   HashAggregate (14)
+   +- Exchange (13)
+      +- HashAggregate (12)
+         +- InMemoryTableScan (1)
+               +- InMemoryRelation (2)
+                     +- * Sample (5)
+                        +- * ColumnarToRow (4)
+                           +- Scan parquet  (3)
+
+
+(1) InMemoryTableScan
+Output [2]: [question#144, batch_id#146]
+Arguments: [question#144, batch_id#146]
+
+(2) InMemoryRelation
+Arguments: [id#138, doc_id#139, title#140, norm_title#141, categories#142, summary#143, question#144, answer#145, batch_id#146], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@37eaec1b,StorageLevel(disk, memory, 1 replicas),*(1) Sample 0.0, 0.15, false, 42
++- *(1) ColumnarToRow
+   +- FileScan parquet [id#138,doc_id#139,title#140,norm_title#141,categories#142,summary#143,question#144,answer#145,batch_id#146] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/data/wikiomnia_parquet/wikiomnia_clean.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:string,doc_id:string,title:string,norm_title:string,categories:string,summary:string,qu...
+,None)
+
+(3) Scan parquet 
+Output [9]: [id#138, doc_id#139, title#140, norm_title#141, categories#142, summary#143, question#144, answer#145, batch_id#146]
+Batched: true
+Location: InMemoryFileIndex [file:/content/data/wikiomnia_parquet/wikiomnia_clean.parquet]
+ReadSchema: struct<id:string,doc_id:string,title:string,norm_title:string,categories:string,summary:string,question:string,answer:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [9]: [id#138, doc_id#139, title#140, norm_title#141, categories#142, summary#143, question#144, answer#145, batch_id#146]
+
+(5) Sample [codegen id : 1]
+Input [9]: [id#138, doc_id#139, title#140, norm_title#141, categories#142, summary#143, question#144, answer#145, batch_id#146]
+Arguments: 0.0, 0.15, false, 42
+
+(6) TableCacheQueryStage
+Output [2]: [question#144, batch_id#146]
+Arguments: 0
+
+(7) HashAggregate [codegen id : 1]
+Input [2]: [question#144, batch_id#146]
+Keys [1]: [batch_id#146]
+Functions [1]: [partial_avg(length(question#144))]
+Aggregate Attributes [2]: [sum#1276, count#1277L]
+Results [3]: [batch_id#146, sum#1278, count#1279L]
+
+(8) Exchange
+Input [3]: [batch_id#146, sum#1278, count#1279L]
+Arguments: hashpartitioning(batch_id#146, 24), ENSURE_REQUIREMENTS, [plan_id=784]
+
+(9) ShuffleQueryStage
+Output [3]: [batch_id#146, sum#1278, count#1279L]
+Arguments: 1
+
+(10) AQEShuffleRead
+Input [3]: [batch_id#146, sum#1278, count#1279L]
+Arguments: coalesced
+
+(11) HashAggregate [codegen id : 2]
+Input [3]: [batch_id#146, sum#1278, count#1279L]
+Keys [1]: [batch_id#146]
+Functions [1]: [avg(length(question#144))]
+Aggregate Attributes [1]: [avg(length(question#144))#664]
+Results [2]: [batch_id#146, avg(length(question#144))#664 AS mean_question_length#665]
+
+(12) HashAggregate
+Input [2]: [question#144, batch_id#146]
+Keys [1]: [batch_id#146]
+Functions [1]: [partial_avg(length(question#144))]
+Aggregate Attributes [2]: [sum#1276, count#1277L]
+Results [3]: [batch_id#146, sum#1278, count#1279L]
+
+(13) Exchange
+Input [3]: [batch_id#146, sum#1278, count#1279L]
+Arguments: hashpartitioning(batch_id#146, 24), ENSURE_REQUIREMENTS, [plan_id=758]
+
+(14) HashAggregate
+Input [3]: [batch_id#146, sum#1278, count#1279L]
+Keys [1]: [batch_id#146]
+Functions [1]: [avg(length(question#144))]
+Aggregate Attributes [1]: [avg(length(question#144))#664]
+Results [2]: [batch_id#146, avg(length(question#144))#664 AS mean_question_length#665]
+
+(15) AdaptiveSparkPlan
+Output [2]: [batch_id#146, mean_question_length#665]
+Arguments: isFinalPlan=true
+
+
+
+=== RAG corpus and evaluation verification ===
+== Parsed Logical Plan ==
+'Aggregate [count(1) AS rag_corpus_rows#1769L, 'count(distinct 'doc_id) AS distinct_doc_ids#1770, 'count(distinct CASE WHEN 'is_eval_title THEN 'title END) AS eval_titles_in_rag#1771]
++- Project [title#1661, doc_id#1660, categories#1662, summary#1663, is_eval_title#1760]
+   +- Join LeftOuter, (title#1661 = title#1649)
+      :- Relation [doc_id#1660,title#1661,categories#1662,summary#1663] parquet
+      +- ResolvedHint (strategy=broadcast)
+         +- Project [title#1649, true AS is_eval_title#1760]
+            +- Relation [id#1648,title#1649,question#1650,answer#1651,summary#1652,batch_id#1653] parquet
+
+== Analyzed Logical Plan ==
+rag_corpus_rows: bigint, distinct_doc_ids: bigint, eval_titles_in_rag: bigint
+Aggregate [count(1) AS rag_corpus_rows#1769L, count(distinct doc_id#1660) AS distinct_doc_ids#1770L, count(distinct CASE WHEN is_eval_title#1760 THEN title#1661 END) AS eval_titles_in_rag#1771L]
++- Project [title#1661, doc_id#1660, categories#1662, summary#1663, is_eval_title#1760]
+   +- Join LeftOuter, (title#1661 = title#1649)
+      :- Relation [doc_id#1660,title#1661,categories#1662,summary#1663] parquet
+      +- ResolvedHint (strategy=broadcast)
+         +- Project [title#1649, true AS is_eval_title#1760]
+            +- Relation [id#1648,title#1649,question#1650,answer#1651,summary#1652,batch_id#1653] parquet
+
+== Optimized Logical Plan ==
+Aggregate [coalesce(first(count(1)#2267L, true) FILTER (WHERE (gid#2264 = 0)), 0) AS rag_corpus_rows#1769L, count(doc_id#2265) FILTER (WHERE (gid#2264 = 1)) AS distinct_doc_ids#1770L, count(CASE WHEN is_eval_title THEN title END#2266) FILTER (WHERE (gid#2264 = 2)) AS eval_titles_in_rag#1771L]
++- Aggregate [doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264], [doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264, count(1) AS count(1)#2267L]
+   +- Expand [[null, null, 0], [doc_id#1660, null, 1], [null, CASE WHEN is_eval_title#1760 THEN title#1661 END, 2]], [doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264]
+      +- Project [title#1661, doc_id#1660, is_eval_title#1760]
+         +- Join LeftOuter, (title#1661 = title#1649), rightHint=(strategy=broadcast)
+            :- Project [doc_id#1660, title#1661]
+            :  +- Relation [doc_id#1660,title#1661,categories#1662,summary#1663] parquet
+            +- Project [title#1649, true AS is_eval_title#1760]
+               +- Filter isnotnull(title#1649)
+                  +- Relation [id#1648,title#1649,question#1650,answer#1651,summary#1652,batch_id#1653] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[], functions=[first(count(1)#2267L, true), count(doc_id#2265), count(CASE WHEN is_eval_title THEN title END#2266)], output=[rag_corpus_rows#1769L, distinct_doc_ids#1770L, eval_titles_in_rag#1771L])
+   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=3617]
+      +- HashAggregate(keys=[], functions=[partial_first(count(1)#2267L, true) FILTER (WHERE (gid#2264 = 0)), partial_count(doc_id#2265) FILTER (WHERE (gid#2264 = 1)), partial_count(CASE WHEN is_eval_title THEN title END#2266) FILTER (WHERE (gid#2264 = 2))], output=[first#2273L, valueSet#2274, count#2275L, count#2276L])
+         +- HashAggregate(keys=[doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264], functions=[count(1)], output=[doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264, count(1)#2267L])
+            +- Exchange hashpartitioning(doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264, 24), ENSURE_REQUIREMENTS, [plan_id=3613]
+               +- HashAggregate(keys=[doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264], functions=[partial_count(1)], output=[doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264, count#2278L])
+                  +- Expand [[null, null, 0], [doc_id#1660, null, 1], [null, CASE WHEN is_eval_title#1760 THEN title#1661 END, 2]], [doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264]
+                     +- Project [title#1661, doc_id#1660, is_eval_title#1760]
+                        +- BroadcastHashJoin [title#1661], [title#1649], LeftOuter, BuildRight, false
+                           :- FileScan parquet [doc_id#1660,title#1661] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/data/wikiomnia_parquet/splits/rag_corpus.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<doc_id:string,title:string>
+                           +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=3607]
+                              +- Project [title#1649, true AS is_eval_title#1760]
+                                 +- Filter isnotnull(title#1649)
+                                    +- FileScan parquet [title#1649] Batched: true, DataFilters: [isnotnull(title#1649)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/data/wikiomnia_parquet/splits/eval_test.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(title)], ReadSchema: struct<title:string>
+
+== Physical Plan ==
+AdaptiveSparkPlan (15)
++- HashAggregate (14)
+   +- Exchange (13)
+      +- HashAggregate (12)
+         +- HashAggregate (11)
+            +- Exchange (10)
+               +- HashAggregate (9)
+                  +- Expand (8)
+                     +- Project (7)
+                        +- BroadcastHashJoin LeftOuter BuildRight (6)
+                           :- Scan parquet  (1)
+                           +- BroadcastExchange (5)
+                              +- Project (4)
+                                 +- Filter (3)
+                                    +- Scan parquet  (2)
+
+
+(1) Scan parquet 
+Output [2]: [doc_id#1660, title#1661]
+Batched: true
+Location: InMemoryFileIndex [file:/content/data/wikiomnia_parquet/splits/rag_corpus.parquet]
+ReadSchema: struct<doc_id:string,title:string>
+
+(2) Scan parquet 
+Output [1]: [title#1649]
+Batched: true
+Location: InMemoryFileIndex [file:/content/data/wikiomnia_parquet/splits/eval_test.parquet]
+PushedFilters: [IsNotNull(title)]
+ReadSchema: struct<title:string>
+
+(3) Filter
+Input [1]: [title#1649]
+Condition : isnotnull(title#1649)
+
+(4) Project
+Output [2]: [title#1649, true AS is_eval_title#1760]
+Input [1]: [title#1649]
+
+(5) BroadcastExchange
+Input [2]: [title#1649, is_eval_title#1760]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=3607]
+
+(6) BroadcastHashJoin
+Left keys [1]: [title#1661]
+Right keys [1]: [title#1649]
+Join type: LeftOuter
+Join condition: None
+
+(7) Project
+Output [3]: [title#1661, doc_id#1660, is_eval_title#1760]
+Input [4]: [doc_id#1660, title#1661, title#1649, is_eval_title#1760]
+
+(8) Expand
+Input [3]: [title#1661, doc_id#1660, is_eval_title#1760]
+Arguments: [[null, null, 0], [doc_id#1660, null, 1], [null, CASE WHEN is_eval_title#1760 THEN title#1661 END, 2]], [doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264]
+
+(9) HashAggregate
+Input [3]: [doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264]
+Keys [3]: [doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#2277L]
+Results [4]: [doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264, count#2278L]
+
+(10) Exchange
+Input [4]: [doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264, count#2278L]
+Arguments: hashpartitioning(doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264, 24), ENSURE_REQUIREMENTS, [plan_id=3613]
+
+(11) HashAggregate
+Input [4]: [doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264, count#2278L]
+Keys [3]: [doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#1768L]
+Results [4]: [doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264, count(1)#1768L AS count(1)#2267L]
+
+(12) HashAggregate
+Input [4]: [doc_id#2265, CASE WHEN is_eval_title THEN title END#2266, gid#2264, count(1)#2267L]
+Keys: []
+Functions [3]: [partial_first(count(1)#2267L, true) FILTER (WHERE (gid#2264 = 0)), partial_count(doc_id#2265) FILTER (WHERE (gid#2264 = 1)), partial_count(CASE WHEN is_eval_title THEN title END#2266) FILTER (WHERE (gid#2264 = 2))]
+Aggregate Attributes [4]: [first#2269L, valueSet#2270, count#2271L, count#2272L]
+Results [4]: [first#2273L, valueSet#2274, count#2275L, count#2276L]
+
+(13) Exchange
+Input [4]: [first#2273L, valueSet#2274, count#2275L, count#2276L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=3617]
+
+(14) HashAggregate
+Input [4]: [first#2273L, valueSet#2274, count#2275L, count#2276L]
+Keys: []
+Functions [3]: [first(count(1)#2267L, true), count(doc_id#2265), count(CASE WHEN is_eval_title THEN title END#2266)]
+Aggregate Attributes [3]: [first(count(1)#2267L) ignore nulls#2268L, count(doc_id#2265)#1777L, count(CASE WHEN is_eval_title THEN title END#2266)#1778L]
+Results [3]: [coalesce(first(count(1)#2267L) ignore nulls#2268L, 0) AS rag_corpus_rows#1769L, count(doc_id#2265)#1777L AS distinct_doc_ids#1770L, count(CASE WHEN is_eval_title THEN title END#2266)#1778L AS eval_titles_in_rag#1771L]
+
+(15) AdaptiveSparkPlan
+Output [3]: [rag_corpus_rows#1769L, distinct_doc_ids#1770L, eval_titles_in_rag#1771L]
+Arguments: isFinalPlan=false
+
+
